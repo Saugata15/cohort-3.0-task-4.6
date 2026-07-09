@@ -8,21 +8,26 @@ html,
 body {
   width: 100%;
   height: 100%;
+  font-family: "Manrope", sans-serif;
 }
 
+ul {
+  margin: 0;
+  list-style: none;
+}
 main {
   width: 100%;
   height: 100%;
-  padding: 50px;
+  padding: 50px 150px;
 }
 
 .page {
   width: 100%;
   height: 100%;
   display: grid;
-  gap: 20px;
-  grid-template-rows: 1fr 2fr 1fr;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 30px;
+  grid-template-rows: 1fr 1.9fr 1fr;
+  grid-template-columns: 2.5fr 1fr 1fr 0.8fr;
   grid-template-areas:
     "image-box heading heading heading"
     "image-box video video numbers"
@@ -31,30 +36,235 @@ main {
 
 .image-box {
   grid-area: image-box;
-  background-color: red;
+  display: flex;
+  gap: 20px;
 }
 
+.card {
+  background-color: #8184d3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: 22px;
+  padding: 0px 50px 40px 30px;
+  position: relative;
+}
+
+.card-email p {
+  color: #fff;
+  border-bottom: 1px dashed #fff;
+  display: inline;
+  padding-bottom: 5px;
+}
+
+.sidebar {
+  display: flex;
+  align-items: end;
+}
+
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding-bottom: 30px;
+}
+
+.sidebar ul li {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  color: #8a8a86;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.about {
+  display: flex;
+  width: 160px;
+  height: 50px;
+  background: #fff;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  clip-path: polygon(0 0, 100% 0%, 75% 100%, 0% 100%);
+  margin-left: -30px;
+  color: rgb(0 0 0 / 60%);
+}
+
+.card-circle {
+  height: 300px;
+  width: 300px;
+  border-radius: 50%;
+  background: #efaeff;
+  margin-left: auto;
+  outline-offset: 12px;
+  outline: 7px solid #fff;
+  position: relative;
+}
+
+.card-circle::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  background: url(../images/person.png);
+  width: 110%;
+  height: 110%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+.card-head {
+  font-size: 64px;
+  line-height: 1;
+  color: #fff;
+  font-weight: 700;
+  margin-top: -40px;
+}
+
+.card-head span {
+  font-weight: 300;
+}
+
+.record {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  font-size: 100px;
+}
+
+/* Heading-box-design */
 .heading {
   grid-area: heading;
-  background-color: aqua;
+  display: flex;
+  align-items: center;
 }
 
+.heading h1 {
+  font-size: 158px;
+  letter-spacing: 0px;
+  line-height: 0.8;
+  color: #000;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+}
+
+/* Video Section Styles */
 .video {
   grid-area: video;
-  background-color: blueviolet;
+  background: url(../images/gratisography.jpg);
+  border-radius: 22px;
+  background-position: center;
+  background-size: contain;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.play-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #ffffffa8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+/* Number Section Styles */
 .numbers {
   grid-area: numbers;
-  background-color: brown;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
+.num-top,
+.num-bottom,
+.award-right {
+  width: 100%;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.num-top {
+  background-color: #a9dad7;
+}
+
+.num-bottom {
+  background-color: #8e6fbd;
+  color: #fff;
+}
+
+.numbers h2,
+.award-right h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 44px;
+  letter-spacing: 2px;
+}
+
+.numbers span,
+.award-right span {
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* Client Section Styles */
 .clients {
   grid-area: clients;
-  background-color: blue;
+  background-color: #595959;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #fff;
 }
 
+.clients i {
+  font-size: 40px;
+}
+
+/* Award Section Styles */
 .awards {
   grid-area: awards;
-  background-color: green;
+  background-color: #000;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+}
+
+.awards::before {
+    content: "";
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    width: 90px;
+    height: 90px;
+    background: url(https://geo-media.beatport.com/image_size/500x500/cefc51f8-9cd9-4c10-9a04-869a1b8d6b64.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+.award-right {
+  width: 50%;
+  height: 100%;
+  margin-left: auto;
+  background: #ffc167;
 }
