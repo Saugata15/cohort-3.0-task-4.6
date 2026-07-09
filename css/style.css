@@ -1,0 +1,60 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+main {
+  width: 100%;
+  height: 100%;
+  padding: 50px;
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 20px;
+  grid-template-rows: 1fr 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-areas:
+    "image-box heading heading heading"
+    "image-box video video numbers"
+    "image-box clients awards awards";
+}
+
+.image-box {
+  grid-area: image-box;
+  background-color: red;
+}
+
+.heading {
+  grid-area: heading;
+  background-color: aqua;
+}
+
+.video {
+  grid-area: video;
+  background-color: blueviolet;
+}
+
+.numbers {
+  grid-area: numbers;
+  background-color: brown;
+}
+
+.clients {
+  grid-area: clients;
+  background-color: blue;
+}
+
+.awards {
+  grid-area: awards;
+  background-color: green;
+}
